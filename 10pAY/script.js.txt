@@ -1,0 +1,35 @@
+let provider, signer, userAddress;
+
+// Connect Wallet
+document.getElementById("connectButton").onclick = async () => {
+    if (window.ethereum) {
+        try {
+            provider = new ethers.providers.Web3Provider(window.ethereum);
+            await provider.send("eth_requestAccounts", []);
+            signer = provider.getSigner();
+            userAddress = await signer.getAddress();
+            document.getElementById("walletAddress").innerText = "Connected: " + userAddress;
+        } catch(err) {
+            console.error(err);
+            alert("Connection rejected!");
+        }
+    } else {
+        alert("Please install MetaMask!");
+    }
+};
+
+// Buy Token (frontend test)
+const presaleRate = 100000; // 1 BNB = 100,000 10PAY
+const minBuyBNB = 0.01;
+
+document.getElementById("buyButton").onclick = () => {
+    if (!signer) { alert("Connect wallet first!"); return; }
+    let amountBNB = parseFloat(document.getElementById("bnbAmount").value);
+    if (isNaN(amountBNB) || amountBNB < minBuyBNB) {
+        alert("Min buy is " + minBuyBNB + " BNB");
+        return;
+    }
+    let tokenAmount = amountBNB * presaleRate;
+    document.getElementById("message").innerText = "You bought " + tokenAmount + " 10PAY tokens!";
+    console.log("User:", userAddress, "BNB:", amountBNB, "Tokens:", tokenAmount);
+};

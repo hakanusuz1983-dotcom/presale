@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10PAY Presale</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>10PAY Presale</h1>
+<p>Token: 10PAY | Price: 100,000 10PAY / 1 BNB</p>
+<p>Min Buy: 0.01 BNB</p>
+
+<button id="connectButton">Connect Wallet</button>
+<p id="walletAddress"></p>
+
+<input type="number" id="bnbAmount" placeholder="BNB amount">
+<button id="buyButton">Buy Token</button>
+
+<p id="message"></p>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
